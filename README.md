@@ -59,6 +59,12 @@ npm run build
 npm start
 ```
 
+### Deploy on Render
+
+The root [render.yaml](./render.yaml) defines a Node.js web service with a 1 GB persistent disk mounted at `/var/data`. It stores SQLite at `/var/data/wishes.sqlite` and uses Node.js 24.24.0. A persistent disk requires a paid Render service; review Render's current pricing before applying the Blueprint. Set `SITE_URL` to the exact public HTTPS origin during setup.
+
+Deploy and test the generated `onrender.com` URL before moving a custom domain from another host. Once the service works, add the custom domain in Render, update its DNS records as Render instructs, and set `SITE_URL` to that domain. Keep the service to one instance because the SQLite disk cannot be shared across instances.
+
 ## Search and AI discovery
 
 The public page is prerendered with the original heading, canonical URL, description, Open Graph and Twitter preview, plus linked WebSite, WebPage and WebApplication JSON-LD. [src/lib/site.ts](src/lib/site.ts) supplies the site identity. The original artwork and typefaces are served locally. Both font licenses are in [public/fonts](public/fonts).
