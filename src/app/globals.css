@@ -1,0 +1,45 @@
+/* Center the original design before JS measures the viewport. */
+.layer {
+  left: calc(50vw - 640px);
+  top: calc(50dvh - 360px);
+  transform-origin: center;
+}
+@supports (transform: scale(calc(1px / 1px))) {
+  .layer {
+    --scale: max(calc(100vw / 1280px), calc(100dvh / 720px));
+    --iw: calc(100vw / var(--scale));
+    --k: min(1, calc((var(--iw) - 28px) / 345px));
+    transform: scale(var(--scale));
+  }
+}
+/* Bound user-generated text without changing the sample layout. */
+.vault span,
+#uname {
+  max-width: 25vw;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.wc,
+.pname,
+.hand,
+.who,
+.bio {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#hub .prof > div {
+  max-width: 100%;
+}
+.brand,
+.prof button,
+.sec button {
+  text-align: inherit;
+}
+
+/* Keep a real display name and its handle together in narrow feed cards. */
+@media (max-width: 700px) {
+  .post .who {
+    display: block;
+  }
+}
